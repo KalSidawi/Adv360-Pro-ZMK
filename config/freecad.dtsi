@@ -251,7 +251,7 @@ varset_ins: varset_ins {
     #binding-cells = <0>;
     wait-ms = <30>;
     tap-ms = <30>;
-    bindings = <&kp EQUAL>, <&kp LS(V)>, <&kp A>, <&kp R>, <&kp LS(S)>, <&kp E>, <&kp T>, <&kp DOT>;
+    bindings = <&kp EQUAL>, <&kp LS(P)>, <&kp A>, <&kp R>, <&kp A>, <&kp M>, <&kp S>, <&kp DOT>;
 };
 
 varset_create_pdes: varset_create_pdes {

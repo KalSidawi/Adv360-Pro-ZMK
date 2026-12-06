@@ -1,0 +1,539 @@
+// ══════════════════════════════════════════════════════════════════════════════
+// KICAD 10 MACROS & TAP-DANCES (UNIFIED SEMANTIC LAYER + KOPS AUTOMATION)
+// ══════════════════════════════════════════════════════════════════════════════
+// Design principle:
+//   - Shared KiCad defaults (A, M, G, R, Shift+R, E, Ctrl+D, F8, /, Back, Ctrl+E)
+//     emit native keystrokes directly.
+//   - Divergent Schematic vs. PCB tools emit reserved Meh chords (LC(LA(LS(A..Z))))
+//     or Ctrl+Alt+[/], mapped per editor in KiCad 10's Alternate hotkey column.
+//   - KOPS (Layer 11, held via &lt KOPS ESC) emits Super+Ctrl+Alt+<letter> chords
+//     intercepted by labwc to run zero-argument kicad-tool-hotkey tasks.
+
+// --- MACROS: NUMBER ROW (ZONES / SYNC / PREP / VERIFY / AUTOROUTE) ---
+kc_m_zfill: kc_m_zfill {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(A)))>;
+};
+
+kc_m_zunfl: kc_m_zunfl {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(D)))>;
+};
+
+kc_m_uppcb: kc_m_uppcb {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp F8>;
+};
+
+kc_m_upsch: kc_m_upsch {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(U)))>;
+};
+
+kc_m_annot: kc_m_annot {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(M)))>;
+};
+
+kc_m_cvpcb: kc_m_cvpcb {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(H)))>;
+};
+
+kc_m_ercdrc: kc_m_ercdrc {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(R)))>;
+};
+
+kc_m_chkcon: kc_m_chkcon {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(C)))>;
+};
+
+kc_m_autort: kc_m_autort {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(F)))>;
+};
+
+kc_m_rtsel: kc_m_rtsel {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(S)))>;
+};
+
+// --- MACROS: QWER ROW (PROPERTIES / MIRROR-FLIP / ROTATE / MOVE / DUPLICATE) ---
+kc_m_prop: kc_m_prop {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp E>;
+};
+
+kc_m_valmov: kc_m_valmov {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(V)))>;
+};
+
+kc_m_mirflp: kc_m_mirflp {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(X)))>;
+};
+
+kc_m_mirswp: kc_m_mirswp {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(Y)))>;
+};
+
+kc_m_rotccw: kc_m_rotccw {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp R>;
+};
+
+kc_m_rotcw: kc_m_rotcw {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LS(R)>;
+};
+
+kc_m_move: kc_m_move {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp M>;
+};
+
+kc_m_drag: kc_m_drag {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp G>;
+};
+
+kc_m_dup: kc_m_dup {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(D)>;
+};
+
+kc_m_repdup: kc_m_repdup {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(I)))>;
+};
+
+// --- MACROS: HOME ROW (AREAS / LABELS / JUNCTION-VIA / WIRE-ROUTE / ADD) ---
+kc_m_shtzon: kc_m_shtzon {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(Z)))>;
+};
+
+kc_m_rular: kc_m_rular {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(K)))>;
+};
+
+kc_m_lbltxt: kc_m_lbltxt {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(L)))>;
+};
+
+kc_m_glbtbx: kc_m_glbtbx {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(T)))>;
+};
+
+kc_m_jncvia: kc_m_jncvia {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(J)))>;
+};
+
+kc_m_ncanch: kc_m_ncanch {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(Q)))>;
+};
+
+kc_m_wirert: kc_m_wirert {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(W)))>;
+};
+
+kc_m_busdif: kc_m_busdif {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(B)))>;
+};
+
+kc_m_add: kc_m_add {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp A>;
+};
+
+kc_m_pwrlin: kc_m_pwrlin {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(P)))>;
+};
+
+// --- MACROS: ZXCV ROW (ROUTER & WIRE CONTEXTUAL MODIFIERS) ---
+kc_m_segbk: kc_m_segbk {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp BSPC>;
+};
+
+kc_m_rtcont: kc_m_rtcont {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(E)>;
+};
+
+kc_m_postur: kc_m_postur {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp FSLH>;
+};
+
+kc_m_round: kc_m_round {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(FSLH)>;
+};
+
+kc_m_trkwup: kc_m_trkwup {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(RBKT))>;
+};
+
+kc_m_trkdn: kc_m_trkdn {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LBKT))>;
+};
+
+kc_m_rtvia: kc_m_rtvia {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(E)))>;
+};
+
+kc_m_rtlv: kc_m_rtlv {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(G)))>;
+};
+
+kc_m_rtmod: kc_m_rtmod {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(O)))>;
+};
+
+kc_m_rtcfg: kc_m_rtcfg {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LC(LA(LS(N)))>;
+};
+
+// --- MACROS: KOPS LAYER 11 (HEADLESS KICAD-TOOL AUTOMATION TRIGGERS) ---
+ko_info: ko_info {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LG(LC(LA(A)))>;
+};
+
+ko_render: ko_render {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LG(LC(LA(S)))>;
+};
+
+ko_drc: ko_drc {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LG(LC(LA(D)))>;
+};
+
+ko_erc: ko_erc {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LG(LC(LA(F)))>;
+};
+
+ko_fab: ko_fab {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LG(LC(LA(G)))>;
+};
+
+ko_choke: ko_choke {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LG(LC(LA(R)))>;
+};
+
+ko_dash: ko_dash {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <30>;
+    tap-ms = <30>;
+    bindings = <&kp LG(LC(LA(T)))>;
+};
+
+// ══════════════════════════════════════════════════════════════════════════════
+// KICAD TAP-DANCE DEFINITIONS (250ms TAPPING TERM)
+// ══════════════════════════════════════════════════════════════════════════════
+
+// Number row
+kc_zone_fl: kc_zone_fl {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_zfill>, <&kc_m_zunfl>;
+};
+
+kc_pcb_sync: kc_pcb_sync {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_uppcb>, <&kc_m_upsch>;
+};
+
+kc_sch_prep: kc_sch_prep {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_annot>, <&kc_m_cvpcb>;
+};
+
+kc_gui_chk: kc_gui_chk {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_ercdrc>, <&kc_m_chkcon>;
+};
+
+kc_autorout: kc_autorout {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_autort>, <&kc_m_rtsel>;
+};
+
+// QWER row
+kc_prop_val: kc_prop_val {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_prop>, <&kc_m_valmov>;
+};
+
+kc_mirr_flp: kc_mirr_flp {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_mirflp>, <&kc_m_mirswp>;
+};
+
+kc_rot_ccw: kc_rot_ccw {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_rotccw>, <&kc_m_rotcw>;
+};
+
+kc_mov_drag: kc_mov_drag {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_move>, <&kc_m_drag>;
+};
+
+kc_dup_rep: kc_dup_rep {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_dup>, <&kc_m_repdup>;
+};
+
+// Home row
+kc_area_rul: kc_area_rul {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_shtzon>, <&kc_m_rular>;
+};
+
+kc_lbl_txt: kc_lbl_txt {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_lbltxt>, <&kc_m_glbtbx>;
+};
+
+kc_jnc_via: kc_jnc_via {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_jncvia>, <&kc_m_ncanch>;
+};
+
+kc_wire_rt: kc_wire_rt {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_wirert>, <&kc_m_busdif>;
+};
+
+kc_add_pwr: kc_add_pwr {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_add>, <&kc_m_pwrlin>;
+};
+
+// ZXCV row
+kc_seg_undo: kc_seg_undo {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_segbk>, <&kc_m_rtcont>;
+};
+
+kc_posture: kc_posture {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_postur>, <&kc_m_round>;
+};
+
+kc_trk_wdth: kc_trk_wdth {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_trkwup>, <&kc_m_trkdn>;
+};
+
+kc_rt_via: kc_rt_via {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_rtvia>, <&kc_m_rtlv>;
+};
+
+kc_rt_mode: kc_rt_mode {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    tapping-term-ms = <250>;
+    bindings = <&kc_m_rtmod>, <&kc_m_rtcfg>;
+};
