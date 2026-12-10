@@ -395,35 +395,35 @@ ko_dash: ko_dash {
 // ══════════════════════════════════════════════════════════════════════════════
 
 // Number row
-kc_zone_fl: kc_zone_fl {
+__zfl_zunfl: kc_zone_fl {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
     bindings = <&kc_m_zfill>, <&kc_m_zunfl>;
 };
 
-kc_pcb_sync: kc_pcb_sync {
+uppcb_upsch: kc_pcb_sync {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
     bindings = <&kc_m_uppcb>, <&kc_m_upsch>;
 };
 
-kc_sch_prep: kc_sch_prep {
+annot_cvpcb__: kc_sch_prep {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
     bindings = <&kc_m_annot>, <&kc_m_cvpcb>;
 };
 
-kc_gui_chk: kc_gui_chk {
+erc__drc_chk: kc_gui_chk {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
     bindings = <&kc_m_ercdrc>, <&kc_m_chkcon>;
 };
 
-kc_autorout: kc_autorout {
+__art_rtsel: kc_autorout {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
@@ -431,35 +431,35 @@ kc_autorout: kc_autorout {
 };
 
 // QWER row
-kc_prop_val: kc_prop_val {
+prop_val: kc_prop_val {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
     bindings = <&kc_m_prop>, <&kc_m_valmov>;
 };
 
-kc_mirr_flp: kc_mirr_flp {
+mir__flp_swp: kc_mirr_flp {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
     bindings = <&kc_m_mirflp>, <&kc_m_mirswp>;
 };
 
-kc_rot_ccw: kc_rot_ccw {
+rotccw_cw: kc_rot_ccw {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
     bindings = <&kc_m_rotccw>, <&kc_m_rotcw>;
 };
 
-kc_mov_drag: kc_mov_drag {
+mov_drag: kc_mov_drag {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
     bindings = <&kc_m_move>, <&kc_m_drag>;
 };
 
-kc_dup_rep: kc_dup_rep {
+dup_rep: kc_dup_rep {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
@@ -467,35 +467,35 @@ kc_dup_rep: kc_dup_rep {
 };
 
 // Home row
-kc_area_rul: kc_area_rul {
+sht__zon_rul: kc_area_rul {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
     bindings = <&kc_m_shtzon>, <&kc_m_rular>;
 };
 
-kc_lbl_txt: kc_lbl_txt {
+lbl_g__txt_b: kc_lbl_txt {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
     bindings = <&kc_m_lbltxt>, <&kc_m_glbtbx>;
 };
 
-kc_jnc_via: kc_jnc_via {
+jnc_nc__via_a: kc_jnc_via {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
     bindings = <&kc_m_jncvia>, <&kc_m_ncanch>;
 };
 
-kc_wire_rt: kc_wire_rt {
+wir_bs__rt_df: kc_wire_rt {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
     bindings = <&kc_m_wirert>, <&kc_m_busdif>;
 };
 
-kc_add_pwr: kc_add_pwr {
+add_pw__fp_ln: kc_add_pwr {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
@@ -503,35 +503,35 @@ kc_add_pwr: kc_add_pwr {
 };
 
 // ZXCV row
-kc_seg_undo: kc_seg_undo {
+__segbk_cnt: kc_seg_undo {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
     bindings = <&kc_m_segbk>, <&kc_m_rtcont>;
 };
 
-kc_posture: kc_posture {
+__post_rnd: kc_posture {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
     bindings = <&kc_m_postur>, <&kc_m_round>;
 };
 
-kc_trk_wdth: kc_trk_wdth {
+__wup_wdn: kc_trk_wdth {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
     bindings = <&kc_m_trkwup>, <&kc_m_trkdn>;
 };
 
-kc_rt_via: kc_rt_via {
+__rtvia_rtlv: kc_rt_via {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;
     bindings = <&kc_m_rtvia>, <&kc_m_rtlv>;
 };
 
-kc_rt_mode: kc_rt_mode {
+__rtmd_rtcfg: kc_rt_mode {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     tapping-term-ms = <250>;

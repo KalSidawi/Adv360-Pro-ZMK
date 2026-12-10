@@ -14,6 +14,37 @@ APP_LAYERS = {
     "wiki": ["Wiki"]
 }
 
+KICAD_LEGEND_MD = r"""\newpage
+
+## KiCad Layer — Acronym Legend (`SCH 1x_2x | PCB 1x_2x`)
+
+> **Reading rule:** Left of `|` = **Schematic (`eeschema`)**, Right of `|` = **PCB (`pcbnew`)**, no `|` = **shared by both**. Within each side, `1x_2x` = single-tap / double-tap.
+
+| Key | Visual Label | SCH 1× Tap | SCH 2× Tap | PCB 1× Tap | PCB 2× Tap |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`1`** | `&\|zfl_zunfl` | — | — | `zfl`: Fill All Zones | `zunfl`: Unfill All Zones |
+| **`2`** | `&uppcb_upsch` | `uppcb`: Update PCB (`F8`) | `upsch`: Update Schematic | `uppcb`: Update PCB (`F8`) | `upsch`: Update Schematic |
+| **`3`** | `&annot_cvpcb\|` | `annot`: Annotate Schematic | `cvpcb`: Assign Footprints | — | — |
+| **`4`** | `&erc\|drc_chk` | `erc`: Run ERC | — | `drc`: Run DRC | `chk`: Check Connections |
+| **`5`** | `&\|art_rtsel` | — | — | `art`: Autoroute Board | `rtsel`: Route Selected |
+| **`Q`** | `&prop_val` | `prop`: Properties (`E`) | `val`: Move Value | `prop`: Properties (`E`) | `val`: Move Value |
+| **`W`** | `&mir\|flp_swp` | `mir`: Mirror X/Y | — | `flp`: Flip Footprint | `swp`: Swap Side / Mirror |
+| **`E`** | `&rotccw_cw` | `rotccw`: Rotate CCW (`R`) | `cw`: Rotate CW (`Shift+R`) | `rotccw`: Rotate CCW (`R`) | `cw`: Rotate CW (`Shift+R`) |
+| **`R`** | `&mov_drag` | `mov`: Move (`M`) | `drag`: Drag (`G`) | `mov`: Move (`M`) | `drag`: Drag (`D`) |
+| **`T`** | `&dup_rep` | `dup`: Duplicate (`Ctrl+D`) | `rep`: Repeat Last | `dup`: Duplicate (`Ctrl+D`) | `rep`: Repeat Last |
+| **`Inner 2`** | `&kp LC(G)` | Search Panel (`Ctrl+G`) | — | Search Panel (`Ctrl+G`) | — |
+| **`A`** | `&sht\|zon_rul` | `sht`: Add Hier. Sheet | — | `zon`: Add Filled Zone | `rul`: Add Rule/Keepout Area |
+| **`S`** | `&lbl_g\|txt_b` | `lbl`: Local Net Label | `g`: Global Net Label | `txt`: Add Text | `b`: Add Text Box |
+| **`D`** | `&jnc_nc\|via_a` | `jnc`: Place Junction | `nc`: Place No-Connect | `via`: Place Standalone Via | `a`: Place Grid/Drill Anchor |
+| **`F`** | `&wir_bs\|rt_df` | `wir`: Draw Wire | `bs`: Draw Bus | `rt`: Route Single Track | `df`: Route Diff Pair |
+| **`G`** | `&add_pw\|fp_ln` | `add`: Add Symbol (`A`) | `pw`: Add Power Symbol | `fp`: Add Footprint (`A`) | `ln`: Draw Graphic Line |
+| **`Z`** | `&\|segbk_cnt` | — | — | `segbk`: Undo Last Segment | `cnt`: Continue Routing |
+| **`X`** | `&\|post_rnd` | — | — | `post`: Flip Track Posture (`/`) | `rnd`: Round / Fillet Corner |
+| **`C`** | `&\|wup_wdn` | — | — | `wup`: Track Width Up | `wdn`: Track Width Down |
+| **`V`** | `&\|rtvia_rtlv` | — | — | `rtvia`: Insert Via Mid-Route | `rtlv`: Place Layer/Micro Via |
+| **`B`** | `&\|rtmd_rtcfg` | — | — | `rtmd`: Toggle Shove/Walk | `rtcfg`: Router Settings |
+"""
+
 def extract_block(keymap_content, layer_name, side="left"):
     pattern = rf"display-name = \"{layer_name}\";\n(.*?)bindings ="
     match = re.search(pattern, keymap_content, re.DOTALL)
@@ -28,6 +59,7 @@ def extract_block(keymap_content, layer_name, side="left"):
             if raw.startswith("      "):
                 raw = raw[6:]
             clean_line = raw[:140].rstrip() if side == "left" else raw[140:].rstrip()
+            clean_line = clean_line.replace("__", "|")
             # Drop the empty spacer row inside Row 3 so all layers fit cleanly on 1 landscape page
             if clean_line and set(clean_line.strip()) <= {"║", " "}:
                 continue
@@ -83,6 +115,9 @@ status: stable
     if not found_any:
         print(f"Error: Could not find any visual blocks for {app_name}.")
         return False
+
+    if app_name.lower() == "kicad":
+        md_content += KICAD_LEGEND_MD + "\n"
 
     out_file = os.path.join(out_dir, f"{app_name.lower()}_zmk_visual_blocks.md")
     with open(out_file, 'w') as f:
